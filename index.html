@@ -3,560 +3,153 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f6f5f0">
-  <meta name="description" content="Selected web, mobile app and visual design projects by Vaanmathi.">
-  <title>Selected Work — Vaanmathi</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <title>Vaanmathi's Portfolio</title>
 
   <style>
-    :root {
-      color-scheme: light;
-      --paper: #f6f5f0;
-      --ink: #20211f;
-      --muted: #73746f;
-      --line: #deded7;
-      --accent: #c6f36b;
-      --serif: Montserrat, Arial, sans-serif;
-    }
-
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      min-width: 320px;
+      font-family: Arial, sans-serif;
       min-height: 100vh;
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: Montserrat, Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    svg text {
-      font-family: Montserrat, Arial, sans-serif;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    .page {
-      width: min(100% - 64px, 1240px);
-      margin: 0 auto;
-    }
-
-    .topbar {
-      min-height: 80px;
       display: flex;
+      justify-content: center;
       align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--line);
-      font-size: 13px;
-      letter-spacing: 0.02em;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      padding: 20px;
     }
 
-    .wordmark {
-      font-weight: 700;
-      text-decoration: none;
-      font-size:20px;
+    .container {
+      width: 100%;
+      max-width: 500px;
+      text-align: center;
     }
 
-    .availability {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      color: var(--muted);
+    .profile {
+      margin-bottom: 30px;
     }
 
-    .availability::before {
-      width: 8px;
-      height: 8px;
+    .profile img {
+      width: 100px;
+      height: 100px;
       border-radius: 50%;
-      background: #75a934;
-      content: "";
-    }
-
-    .intro {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(220px, 0.42fr);
-      align-items: end;
-      gap: 48px;
-      padding: 82px 0 52px;
-    }
-
-    .eyebrow,
-    .section-label {
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      max-width: 760px;
-      margin: 16px 0 0;
-      font-family: var(--serif);
-      font-size: clamp(52px, 8vw, 100px);
-      font-weight: 400;
-      letter-spacing: -0.07em;
-      line-height: 0.95;
-    }
-
-    h1 span {
-      display: inline-block;
-      padding: 0 0.1em 0.05em;
-      background: var(--accent);
-      font-style: italic;
-      letter-spacing: -0.075em;
-    }
-
-    .intro-copy {
-      max-width: 310px;
-      padding-bottom: 5px;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.7;
-    }
-
-    .work-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 17px;
-    }
-
-    .work-heading p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 36px 22px;
-      padding-bottom: 84px;
-    }
-
-    .project {
-      min-width: 0;
-    }
-
-    .project-link {
-      display: block;
-      text-decoration: none;
-    }
-
-    .artwork {
-      position: relative;
-      display: grid;
-      height: auto;
-      aspect-ratio: 1.52;
-      overflow: hidden;
-      place-items: center;
-      background: #e8e7e1;
-      isolation: isolate;
-    }
-
-    .artwork > img {
-      width: 100%;
-      height: 100%;
       object-fit: cover;
-      object-position: center 15%;
-      transition: transform 450ms cubic-bezier(0.2, 0.65, 0.3, 1);
+      border: 4px solid #fff;
+      margin-bottom: 15px;
     }
 
-    .project-link:hover .artwork > img,
-    .project-link:focus-visible .artwork > img {
-      transform: scale(1.045);
+    .profile h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
     }
 
-    .artwork--logos {
-      background: #fff;
+    .profile p {
+      font-size: 15px;
+      opacity: 0.9;
     }
 
-    .artwork--logos > img {
-      object-fit: contain;
-      padding: 22px;
-    }
-
-    .artwork--poster {
-      background: #18244e;
-    }
-
-    .artwork--poster > img {
-      object-position: center 8%;
-    }
-
-    .artwork--brochure > img {
-      object-position: center 52%;
-    }
-
-    .generated-art {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .project-info {
+    .links {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 15px;
+      flex-direction: column;
+      gap: 15px;
     }
 
-    .project-info h2 {
-      margin: 0 0 6px;
-      font-family: var(--serif);
-      font-size: 21px;
-      font-weight: 400;
-      letter-spacing: -0.025em;
+    .link {
+      display: block;
+      padding: 16px 20px;
+      background: #fff;
+      color: #333;
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: bold;
+      transition: all 0.25s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
     }
 
-    .project-info p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.5;
-    }
-
-    .project-number {
-      flex: 0 0 auto;
-      padding-top: 3px;
-      color: var(--muted);
-      font-size: 11px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .project-link:focus-visible {
-      outline: 2px solid #536c2d;
-      outline-offset: 5px;
+    .link:hover {
+      transform: translateY(-3px);
+      background: #f5f5f5;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
     }
 
     footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 20px 0 26px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    @media (max-width: 800px) {
-      .page {
-        width: min(100% - 40px, 650px);
-      }
-
-      .intro {
-        grid-template-columns: 1fr;
-        gap: 25px;
-        padding: 68px 0 40px;
-      }
-
-      .intro-copy {
-        max-width: 430px;
-      }
-
-      .projects {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 30px 18px;
-      }
-    }
-
-    @media (max-width: 520px) {
-      .page {
-        width: min(100% - 32px, 420px);
-      }
-
-      .topbar {
-        min-height: 66px;
-        font-size: 12px;
-      }
-
-      .availability {
-        font-size: 11px;
-      }
-
-      .intro {
-        padding: 58px 0 34px;
-      }
-
-      h1 {
-        font-size: clamp(50px, 16vw, 76px);
-      }
-
-      .projects {
-        grid-template-columns: 1fr;
-        gap: 27px;
-        padding-bottom: 58px;
-      }
-
-      .artwork {
-        aspect-ratio: 1.45;
-      }
-
-      footer {
-        font-size: 11px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-      }
+      margin-top: 30px;
+      font-size: 13px;
+      opacity: 0.75;
     }
   </style>
 </head>
 
 <body>
-  <main class="page">
-    <header class="topbar">
-      <a class="wordmark" href="#top">VAANMATHI M</a>
-      <span class="availability">Selected work · 2026</span>
-    </header>
 
-    <section class="intro" id="top" aria-labelledby="page-title">
-      <div>
-        <p class="eyebrow">Portfolio</p>
-        <h1 id="page-title">Ideas made<br><span>visible.</span></h1>
-      </div>
-      <p class="intro-copy">A collection of digital products and visual explorations—designed to make everyday experiences a little more thoughtful.</p>
+  <main class="container">
+
+    <section class="profile">
+   
+
+      <h1>Vaanmathi's Portfolio</h1>
+      <p>Welcome! Find all my important links below.</p>
     </section>
 
-    <section aria-labelledby="work-title">
-      <div class="work-heading">
-        <h2 class="section-label" id="work-title">Selected projects</h2>
-        <p>Web · Mobile · Visual design</p>
-      </div>
+    <nav class="links">
+      <a class="link" href="https://vaanmathiit.github.io/mytamilkart-ecom/index.html" target="_blank">
+        MyTamilKart - E-Commerce Webapp
+      </a>
 
-      <div class="projects">
-        <article class="project">
-          <a class="project-link" href="https://vaanmathiit.github.io/somo-mml/index.html" target="_blank" rel="noopener noreferrer" aria-label="View My Military Lifestyle web app">
-            <div class="artwork">
-              
-            </div>
-            <div class="project-info"><div><h2>My Military Lifestyle</h2><p>Web app</p></div><span class="project-number">01</span></div>
-          </a>
-        </article>
+      <a class="link" href="https://vaanmathiit.github.io/phonebook/index.html" target="_blank">
+       PhoneBook - Webapp
+      </a>
 
-        <article class="project">
-          <a class="project-link" href="https://vaanmathiit.github.io/sweepstakes/index.html" target="_blank" rel="noopener noreferrer" aria-label="View Sweepstakes web app">
-            <div class="artwork">
-              
-            </div>
-            <div class="project-info"><div><h2>Sweepstakes</h2><p>Web app</p></div><span class="project-number">01</span></div>
-          </a>
-        </article>
+       
+       <a class="link" href="img/GeoHunt360.png" target="_blank">
+         GeoHunt360 - Mobile App - Image View
+         
+      </a>
 
-        <article class="project">
-          <a class="project-link" href="https://vaanmathiit.github.io/schoolmitra/index.html" target="_blank" rel="noopener noreferrer" aria-label="View My SchoolMitra web app">
-            <div class="artwork">
-              
-            </div>
-            <div class="project-info"><div><h2>My SchoolMitra</h2><p>Web app</p></div><span class="project-number">01</span></div>
-          </a>
-        </article>  
+      <a class="link" href="img/ComeritBorder.png" target="_blank">
+         Comerit - Mobile App - Image View
+         
+      </a>
+    
 
+       <a class="link" href="img/NetworkCrypto.png" target="_blank">
+         Network Crypto - Webapp - Image View
+         
+      </a>
 
-        <article class="project">
-          <a class="project-link" href="https://vaanmathiit.github.io/mytamilkart-ecom/index.html" target="_blank" rel="noopener noreferrer" aria-label="View MyTamilKart e-commerce web app">
-            <div class="artwork">
-              <svg class="generated-art" viewBox="0 0 800 520" role="img" aria-label="Original illustration of an online Tamil marketplace">
-                <rect width="800" height="520" fill="#e9b67d"/>
-                <circle cx="710" cy="72" r="118" fill="#f3d9a1" opacity=".8"/>
-                <rect x="106" y="49" width="588" height="422" rx="17" fill="#fffdf8" stroke="#26251f" stroke-width="3"/>
-                <path d="M106 66a17 17 0 0 1 17-17h554a17 17 0 0 1 17 17v31H106z" fill="#f4f0e5"/>
-                <circle cx="128" cy="73" r="5" fill="#ed9679"/><circle cx="146" cy="73" r="5" fill="#e4c867"/><circle cx="164" cy="73" r="5" fill="#87ae76"/>
-                <text x="138" y="137" fill="#303025" font-size="26" font-family="Montserrat" font-weight="bold">MyTamilKart</text>
-                <text x="538" y="135" fill="#706b5e" font-size="13" font-family="Montserrat">SHOP  ABOUT  BAG</text>
-                <rect x="134" y="160" width="532" height="174" rx="12" fill="#dbe4c8"/>
-                <text x="165" y="214" fill="#303025" font-size="29" font-family="Montserrat">Made with roots.</text>
-                <text x="165" y="241" fill="#5f6451" font-size="15" font-family="Montserrat">Discover a little piece of home.</text>
-                <rect x="165" y="265" width="112" height="34" rx="17" fill="#24251e"/>
-                <text x="184" y="287" fill="#fff" font-size="12" font-family="Montserrat">EXPLORE</text>
-                <circle cx="561" cy="247" r="57" fill="#f1ca86"/>
-                <path d="M527 254q31-57 68 0l-7 32h-54z" fill="#b84e37"/>
-                <path d="M524 250q36-29 72 0" fill="none" stroke="#513429" stroke-width="8"/>
-                <rect x="135" y="355" width="157" height="83" rx="8" fill="#f3e7d2"/>
-                <rect x="319" y="355" width="157" height="83" rx="8" fill="#ebd5c1"/>
-                <rect x="503" y="355" width="157" height="83" rx="8" fill="#d7e1d0"/>
-                <circle cx="213" cy="384" r="16" fill="#c77749"/><path d="M197 407h32l8 18h-48z" fill="#e1af75"/>
-                <circle cx="398" cy="384" r="16" fill="#8d4c38"/><path d="M380 405h36l7 20h-50z" fill="#d6b485"/>
-                <circle cx="582" cy="384" r="16" fill="#71845d"/><path d="M566 405h33l8 20h-49z" fill="#b8c89f"/>
-              </svg>
-            </div>
-            <div class="project-info"><div><h2>MyTamilKart</h2><p>E-commerce · Web app</p></div><span class="project-number">01</span></div>
-          </a>
-        </article>
+       
 
-        <article class="project">
-          <a class="project-link" href="https://vaanmathiit.github.io/phonebook/index.html" target="_blank" rel="noopener noreferrer" aria-label="View PhoneBook web app">
-            <div class="artwork">
-              <svg class="generated-art" viewBox="0 0 800 520" role="img" aria-label="Original illustration of a digital phone book interface">
-                <rect width="800" height="520" fill="#bfc6ee"/>
-                <circle cx="96" cy="87" r="146" fill="#dce0fb" opacity=".7"/>
-                <rect x="232" y="38" width="336" height="444" rx="34" fill="#26263a"/>
-                <rect x="245" y="53" width="310" height="414" rx="24" fill="#f8f8fc"/>
-                <rect x="355" y="63" width="90" height="12" rx="6" fill="#26263a"/>
-                <text x="275" y="121" fill="#24243a" font-size="25" font-family="Montserrat">Contacts</text>
-                <circle cx="518" cy="112" r="17" fill="#5555a6"/>
-                <path d="M518 103v18m-9-9h18" stroke="#fff" stroke-width="2"/>
-                <rect x="272" y="140" width="256" height="37" rx="18" fill="#ececf5"/>
-                <circle cx="290" cy="158" r="6" fill="none" stroke="#85859b" stroke-width="2"/>
-                <path d="m295 163 5 5" stroke="#85859b" stroke-width="2"/>
-                <text x="309" y="163" fill="#85859b" font-size="12" font-family="Montserrat">Search contacts</text>
-                <text x="275" y="208" fill="#77778b" font-size="11" font-family="Montserrat" letter-spacing="2">FREQUENT</text>
-                <circle cx="302" cy="241" r="21" fill="#f3c7b6"/><text x="293" y="246" fill="#563f44" font-size="12" font-family="Montserrat">AM</text>
-                <text x="335" y="239" fill="#29293c" font-size="14" font-family="Montserrat" font-weight="bold">Ananya Menon</text>
-                <text x="335" y="257" fill="#85859b" font-size="11" font-family="Montserrat">Design · Mobile</text>
-                <path d="M275 274h253" stroke="#e6e6ef"/>
-                <circle cx="302" cy="305" r="21" fill="#d0dfc8"/><text x="293" y="310" fill="#3c5440" font-size="12" font-family="Montserrat">RK</text>
-                <text x="335" y="303" fill="#29293c" font-size="14" font-family="Montserrat" font-weight="bold">Rahul Kumar</text>
-                <text x="335" y="321" fill="#85859b" font-size="11" font-family="Montserrat">Work · Chennai</text>
-                <path d="M275 338h253" stroke="#e6e6ef"/>
-                <circle cx="302" cy="369" r="21" fill="#f0d9a7"/><text x="293" y="374" fill="#605038" font-size="12" font-family="Montserrat">SJ</text>
-                <text x="335" y="367" fill="#29293c" font-size="14" font-family="Montserrat" font-weight="bold">Sana Joseph</text>
-                <text x="335" y="385" fill="#85859b" font-size="11" font-family="Montserrat">Family · Coimbatore</text>
-                <rect x="274" y="414" width="255" height="35" rx="17" fill="#5555a6"/>
-                <text x="354" y="436" fill="#fff" font-size="12" font-family="Montserrat">+  Add a contact</text>
-                <rect x="83" y="342" width="110" height="110" rx="20" fill="#f4f2ff" transform="rotate(-12 83 342)"/>
-                <text x="107" y="397" fill="#5555a6" font-size="32" font-family="Montserrat">A</text>
-                <rect x="642" y="130" width="96" height="96" rx="24" fill="#f6e2d6" transform="rotate(12 642 130)"/>
-                <path d="M675 165q15-20 30 0v34q-15 17-30 0z" fill="#ca8063"/>
-              </svg>
-            </div>
-            <div class="project-info"><div><h2>PhoneBook</h2><p>Contact management · Web app</p></div><span class="project-number">02</span></div>
-          </a>
-        </article>
+        <a class="link" href="img/PosterDesigns.png" target="_blank">
+         Social Media Cover and Poster Designs - Image View
+         
+      </a>
 
-        <article class="project">
-          <a class="project-link" href="img/GeoHunt360.png" target="_blank" rel="noopener noreferrer" aria-label="View GeoHunt360 mobile app case study">
-            <div class="artwork"><img src="img/GeoHunt360.png" alt="GeoHunt360 app screens for map-based treasure hunts" loading="lazy"></div>
-            <div class="project-info"><div><h2>GeoHunt360</h2><p>Location-based experience · Mobile app</p></div><span class="project-number">03</span></div>
-          </a>
-        </article>
+      <a class="link" href="img/Brochure.png" target="_blank">
+         Brochure Design - Image View
+         
+      </a>
 
-        <article class="project">
-          <a class="project-link" href="img/ComeritBorder.png" target="_blank" rel="noopener noreferrer" aria-label="View Comerit border wait time app case study">
-            <div class="artwork"><img src="img/ComeritBorder.png" alt="Comerit Cascade Gateway border wait-time app screens" loading="lazy"></div>
-            <div class="project-info"><div><h2>Comerit</h2><p>Border wait times · Mobile app</p></div><span class="project-number">04</span></div>
-          </a>
-        </article>
+      <a class="link" href="img/Logos.png" target="_blank">
+         Logos
+      </a>
 
-        <article class="project">
-          <a class="project-link" href="img/NetworkCrypto.png" target="_blank" rel="noopener noreferrer" aria-label="View Network Crypto web app case study">
-            <div class="artwork"><img src="img/NetworkCrypto.png" alt="Network Crypto wallet and trading interface screens" loading="lazy"></div>
-            <div class="project-info"><div><h2>Network Crypto</h2><p>Crypto wallet · Web app</p></div><span class="project-number">05</span></div>
-          </a>
-        </article>
+      <a class="link" href="https://vaanmathiit.github.io/emailtemplate/index.html" target="_blank">
+         Email Template
+      </a>
+    
+    
 
-        <article class="project">
-          <a class="project-link" href="img/PosterDesigns.png" target="_blank" rel="noopener noreferrer" aria-label="View social media cover and poster designs">
-            <div class="artwork artwork--poster"><img src="img/PosterDesigns.png" alt="Selection of social media cover and poster designs" loading="lazy"></div>
-            <div class="project-info"><div><h2>Posters & Covers</h2><p>Campaigns · Visual design</p></div><span class="project-number">06</span></div>
-          </a>
-        </article>
-
-        <article class="project">
-          <a class="project-link" href="img/Brochure.png" target="_blank" rel="noopener noreferrer" aria-label="View brochure design case study">
-            <div class="artwork artwork--brochure">
-              <svg class="generated-art" viewBox="0 0 800 520" role="img" aria-label="Original illustration of a school communication app brochure">
-                <rect width="800" height="520" fill="#192b64"/>
-                <path d="m60 90 55-42 32 41-47 34zm616 289 51-38 37 47-49 33z" fill="#dba444"/>
-                <rect x="70" y="52" width="660" height="416" rx="8" fill="#fffdf7"/>
-                <path d="M70 60a8 8 0 0 1 8-8h644a8 8 0 0 1 8 8v29H70z" fill="#f3bd4d"/>
-                <text x="97" y="76" fill="#242a43" font-size="12" font-family="Montserrat" font-weight="bold">MY SCHOOLMITRA</text>
-                <rect x="93" y="111" width="274" height="268" rx="7" fill="#293d83"/>
-                <circle cx="330" cy="143" r="44" fill="#eeb43d"/>
-                <text x="117" y="151" fill="#b5f178" font-size="12" font-family="Montserrat" font-weight="bold">CONNECT · LEARN · GROW</text>
-                <text x="117" y="195" fill="#fff" font-size="27" font-family="Montserrat">Everything your</text>
-                <text x="117" y="226" fill="#fff" font-size="27" font-family="Montserrat">school needs.</text>
-                <text x="117" y="253" fill="#d4d9ea" font-size="12" font-family="Montserrat">One app for schools, teachers</text>
-                <text x="117" y="270" fill="#d4d9ea" font-size="12" font-family="Montserrat">and families to stay in touch.</text>
-                <rect x="117" y="294" width="104" height="31" rx="15" fill="#c6f36b"/>
-                <text x="133" y="314" fill="#243052" font-size="10" font-family="Montserrat" font-weight="bold">DISCOVER MORE</text>
-                <rect x="390" y="112" width="302" height="118" rx="6" fill="#f4f0e2"/>
-                <text x="414" y="145" fill="#283365" font-size="18" font-family="Montserrat">One connected community</text>
-                <path d="M414 162h225M414 176h196M414 190h210" stroke="#adb4c5" stroke-width="5" stroke-linecap="round"/>
-                <rect x="405" y="250" width="132" height="106" rx="8" fill="#f1bf4e"/>
-                <rect x="551" y="250" width="132" height="106" rx="8" fill="#dfe7d2"/>
-                <rect x="425" y="270" width="43" height="55" rx="5" fill="#fff"/>
-                <rect x="436" y="278" width="21" height="4" rx="2" fill="#324887"/>
-                <rect x="435" y="288" width="24" height="18" rx="3" fill="#c5d8a6"/>
-                <rect x="565" y="267" width="102" height="62" rx="6" fill="#fff"/>
-                <rect x="576" y="279" width="70" height="5" rx="2" fill="#5066a2"/>
-                <path d="M576 294h73m-73 11h58" stroke="#a9b0c2" stroke-width="4" stroke-linecap="round"/>
-                <text x="480" y="291" fill="#283365" font-size="13" font-family="Montserrat" font-weight="bold">Parents</text>
-                <text x="480" y="310" fill="#646b7e" font-size="10" font-family="Montserrat">Updates &amp; notices</text>
-                <text x="565" y="345" fill="#283365" font-size="11" font-family="Montserrat" font-weight="bold">Teachers &amp; schools</text>
-                <path d="m105 420 23-25 23 25m-23-25v44" fill="none" stroke="#aeb6d1" stroke-width="3"/>
-                <text x="169" y="425" fill="#283365" font-size="13" font-family="Montserrat">Making school communication</text>
-                <text x="169" y="445" fill="#62704e" font-size="12" font-family="Montserrat">faster, smarter and more organized.</text>
-              </svg>
-            </div>
-            <div class="project-info"><div><h2>Brochure Design</h2><p>School communication · Print design</p></div><span class="project-number">07</span></div>
-          </a>
-        </article>
-
-        <article class="project">
-          <a class="project-link" href="img/Logos.png" target="_blank" rel="noopener noreferrer" aria-label="View logo design portfolio">
-            <div class="artwork artwork--logos"><img src="img/Logos.png" alt="GeoHunt360 and My SchoolMitra logo designs" loading="lazy"></div>
-            <div class="project-info"><div><h2>Logo Studies</h2><p>Brand identity · Visual design</p></div><span class="project-number">08</span></div>
-          </a>
-        </article>
-
-        <article class="project">
-          <a class="project-link" href="https://vaanmathiit.github.io/emailtemplate/index.html" target="_blank" rel="noopener noreferrer" aria-label="View email template project">
-            <div class="artwork">
-              <svg class="generated-art" viewBox="0 0 800 520" role="img" aria-label="Original illustration of a responsive email template">
-                <rect width="800" height="520" fill="#c3d6e0"/>
-                <path d="M0 394 190 265l120 91 169-160 321 223v101H0z" fill="#b1c9d4"/>
-                <rect x="122" y="45" width="556" height="430" rx="14" fill="#fff" stroke="#344653" stroke-width="3"/>
-                <path d="M122 59a14 14 0 0 1 14-14h528a14 14 0 0 1 14 14v31H122z" fill="#ecf1f3"/>
-                <circle cx="145" cy="68" r="5" fill="#db907b"/><circle cx="163" cy="68" r="5" fill="#e7c576"/><circle cx="181" cy="68" r="5" fill="#89ad8c"/>
-                <rect x="148" y="109" width="504" height="35" rx="6" fill="#f6f8f8"/>
-                <text x="165" y="132" fill="#63717a" font-size="12" font-family="Montserrat">INBOX</text>
-                <text x="232" y="132" fill="#a2aaae" font-size="12" font-family="Montserrat">SENT</text>
-                <text x="294" y="132" fill="#a2aaae" font-size="12" font-family="Montserrat">DRAFTS</text>
-                <text x="171" y="177" fill="#87939a" font-size="11" font-family="Montserrat">TO:  vaanmathi@example.com</text>
-                <path d="M151 191h496" stroke="#e3e8ea"/>
-                <rect x="150" y="209" width="498" height="222" rx="7" fill="#f1f5f4"/>
-                <rect x="150" y="209" width="498" height="116" rx="7" fill="#365b67"/>
-                <path d="M150 316h498v9H150z" fill="#365b67"/>
-                <circle cx="555" cy="262" r="33" fill="#e8c88c"/>
-                <path d="m539 266 15-17 19 24h-39z" fill="#9db59c"/>
-                <text x="184" y="255" fill="#c9dbce" font-size="11" font-family="Montserrat" letter-spacing="2">A NOTE FOR YOU</text>
-                <text x="184" y="289" fill="#fff" font-size="29" font-family="Montserrat">A little good news.</text>
-                <text x="185" y="354" fill="#3a4b4d" font-size="16" font-family="Montserrat">Hello, friend!</text>
-                <text x="185" y="378" fill="#697777" font-size="12" font-family="Montserrat">Here is a thoughtful update, made to feel</text>
-                <text x="185" y="396" fill="#697777" font-size="12" font-family="Montserrat">personal in every inbox and screen.</text>
-                <rect x="185" y="411" width="113" height="1" fill="#c8d3d2"/>
-                <rect x="627" y="168" width="101" height="74" rx="10" fill="#fff" opacity=".94"/>
-                <path d="M650 191h55l-27 21z" fill="#84a8ad"/>
-                <path d="M650 191v32l19-15m17 15v-32l-19 17" fill="none" stroke="#84a8ad" stroke-width="3"/>
-                <rect x="75" y="360" width="43" height="43" rx="12" fill="#f4ead5" transform="rotate(-12 75 360)"/>
-                <path d="M88 378q13-15 27 0-14 17-27 0z" fill="#c98a63"/>
-              </svg>
-            </div>
-            <div class="project-info"><div><h2>Email Template</h2><p>Email design · Web</p></div><span class="project-number">09</span></div>
-          </a>
-        </article>
-      </div>
-    </section>
+    </nav>
 
     <footer>
-      <span>© 2026 Vaanmathi</span>
-      <span>Made with care, one detail at a time.</span>
+      © 2026 My Website. All rights reserved.
     </footer>
+
   </main>
+
 </body>
 </html>
